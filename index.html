@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dictify — Speak, don't type</title>
+<meta name="description" content="Dictify is a native macOS menu-bar dictation app: dictation, translation, and answers by voice. Local-first, no telemetry.">
+<style>
+  :root{
+    --bg:#0b0b0f; --surface:#141419; --surface2:#1b1b22; --hairline:rgba(255,255,255,.08);
+    --text:#fff; --secondary:rgba(255,255,255,.62); --tertiary:rgba(255,255,255,.38);
+    --accent:#F3B78F; --accent-text:#1a120b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font:-apple-system-body,system-ui,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
+  .aurora{position:fixed;inset:0;pointer-events:none;background:
+    radial-gradient(560px 320px at 18% -60px, rgba(243,183,143,.20), transparent 65%),
+    radial-gradient(700px 380px at 85% -80px, rgba(120,140,255,.14), transparent 65%),
+    radial-gradient(500px 300px at 55% -40px, rgba(140,255,210,.07), transparent 65%)}
+  main{position:relative;max-width:760px;margin:0 auto;padding:72px 24px 64px}
+  .mark{width:64px;height:64px;border-radius:16px;background:linear-gradient(145deg,#23232c,#141419);border:1px solid var(--hairline);display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:22px}
+  h1{font-size:44px;font-weight:800;letter-spacing:-.02em}
+  .pitch{font-size:21px;color:var(--secondary);margin-top:10px;max-width:560px}
+  .pitch strong{color:var(--accent);font-weight:600}
+  .download{display:inline-block;margin-top:30px;background:var(--accent);color:var(--accent-text);font-size:17px;font-weight:700;padding:14px 30px;border-radius:999px;text-decoration:none}
+  .download:hover{filter:brightness(1.07)}
+  .meta{margin-top:12px;font-size:13px;color:var(--tertiary)}
+  .meta a{color:var(--secondary)}
+  section{margin-top:44px;background:var(--surface);border:1px solid var(--hairline);border-radius:18px;padding:24px 26px}
+  h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tertiary);margin-bottom:14px}
+  ul{list-style:none}
+  li{padding:7px 0;font-size:15px;color:var(--secondary)}
+  li strong{color:var(--text);font-weight:600}
+  .keys{display:inline-block;background:var(--surface2);border:1px solid var(--hairline);border-bottom-width:2px;border-radius:6px;padding:0 7px;font-size:13px;color:var(--text);font-weight:600;white-space:nowrap}
+  ol{margin-left:20px}
+  ol li{list-style:decimal}
+  code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;color:var(--accent);word-break:break-all}
+  .sha{font-size:12px;color:var(--secondary)}
+  footer{margin-top:36px;font-size:13px;color:var(--tertiary);text-align:center}
+  footer a{color:var(--secondary)}
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+<main>
+  <div class="mark">🎙️</div>
+  <h1>Dictify</h1>
+  <p class="pitch">Speak, don't type — <strong>native macOS dictation, translation, and answers</strong>, right from your menu bar.</p>
+
+  <a class="download" href="https://github.com/Nicemann1/dictify-releases/releases/download/v1.0.0/Dictify-1.0.0.dmg">Download Dictify 1.0.0</a>
+  <p class="meta">Free · macOS 26.0 or later · Apple Silicon or Intel · Signed &amp; notarized by Apple<br>
+  <a href="https://github.com/Nicemann1/dictify-releases/releases">Older versions</a></p>
+
+  <section>
+    <h2>Shortcuts</h2>
+    <ul>
+      <li><span class="keys">Fn</span> &nbsp;<strong>Dictate</strong> — press, speak, press again; cleaned-up text lands at your cursor.</li>
+      <li><span class="keys">Fn</span> + <span class="keys">Space</span> &nbsp;<strong>Ask Anything</strong> — web search, Wikipedia, weather, calendar, reminders, notes by voice.</li>
+      <li><span class="keys">Fn</span> + <span class="keys">Shift</span> &nbsp;<strong>Translate</strong> — speak in one language, get another.</li>
+      <li><span class="keys">⌃⌥E</span> &nbsp;<strong>Switch voice engine</strong></li>
+      <li><span class="keys">⌃⌥N</span> &nbsp;<strong>Notes</strong> — your local, searchable notes library.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Install</h2>
+    <ol>
+      <li>Download and open the DMG.</li>
+      <li>Drag <strong>Dictify</strong> into <strong>Applications</strong>.</li>
+      <li>Launch Dictify from Applications (not from the DMG).</li>
+      <li>On first launch, grant the three permissions macOS asks for — all three are required for dictation and text insertion:
+        <strong>Microphone</strong>, <strong>Accessibility</strong>, and <strong>Input Monitoring</strong>.
+        The app is notarized, so no Gatekeeper warning appears.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Privacy</h2>
+    <ul>
+      <li><strong>Local-first.</strong> Speech recognition and AI cleanup run on your Mac by default.</li>
+      <li><strong>No telemetry.</strong> Nothing about your voice or text is collected.</li>
+      <li><strong>Optional cloud, your keys.</strong> Cloud AI and web search work only if you add your own API keys / providers.</li>
+      <li><strong>Models on demand.</strong> Extra speech models download only when you choose them in the Model Manager.</li>
+      <li>Personalization — Souls (writing styles) and Skills (custom prompts) — stays on your Mac.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Verify your download</h2>
+    <p class="sha">Dictify-1.0.0.dmg · 21,115,387 bytes · SHA-256<br>
+    <code>8a0f69ec331add42c9c6b0cdd29f05b5ed92e0ae37395ea10b9460429cda4508</code></p>
+  </section>
+
+  <footer>Dictify 1.0.0 · <a href="https://github.com/Nicemann1/dictify-releases/releases">All releases</a></footer>
+</main>
+</body>
+</html>
