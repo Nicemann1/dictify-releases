@@ -20,23 +20,23 @@
 <meta name="twitter:description" content="Native macOS dictation, voice translation, and answers — on-device and private. Free download for macOS 26+.">
 <meta name="twitter:image" content="https://dictify.messadri.isroot.in/assets/og.jpg">
 <meta name="twitter:image:alt" content="Dictify — Speak, don’t type. Native macOS dictation, voice translation, and answers, on-device and private.">
+<script>document.documentElement.classList.add('js');</script>
 <style>
   :root {
     --bg: #0A0A0C;
-    --surface: #131417;
-    --surface-2: #191A1E;
+    --surface: #121316;
+    --surface-2: #18191D;
     --hairline: rgba(255,255,255,0.08);
     --hairline-strong: rgba(255,255,255,0.14);
     --text: #F2F1EE;
     --text-2: #A8A69F;
-    --text-3: #6E6C66;
+    --text-3: #74726C;
     --accent: #E8965F;
     --accent-soft: #F3B78F;
-    --accent-deep: #B4532A;
-    --aurora: #4FF0A5;
     --blue: #5AA0FF;
-    --radius: 22px;
-    --max: 1140px;
+    --aurora: #4FF0A5;
+    --radius: 20px;
+    --max: 1120px;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -49,27 +49,39 @@
   }
   ::selection { background: rgba(232,150,95,.35); }
   a { color: inherit; text-decoration: none; }
-  img { display: block; max-width: 100%; }
+  img { display: block; max-width: 100%; height: auto; }
+  :focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 3px; border-radius: 6px; }
 
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
+  /* faint engineering grid behind the top of the page */
+  .gridbg {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(75% 60% at 50% 0%, black 30%, transparent 100%);
+    mask-image: radial-gradient(75% 60% at 50% 0%, black 30%, transparent 100%);
+  }
 
   /* ---------- nav ---------- */
   nav {
     position: sticky; top: 0; z-index: 50;
     backdrop-filter: saturate(160%) blur(18px);
     -webkit-backdrop-filter: saturate(160%) blur(18px);
-    background: rgba(10,10,12,.72);
+    background: rgba(10,10,12,.68);
     border-bottom: 1px solid var(--hairline);
   }
-  nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: .2px; }
+  nav .wrap { display: flex; align-items: center; gap: 28px; height: 62px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16.5px; letter-spacing: .2px; }
   .mark { display: flex; align-items: flex-end; gap: 2px; height: 18px; }
   .mark i { display: block; width: 3px; border-radius: 2px; background: var(--accent-soft); }
   .mark i:nth-child(1){ height: 8px; opacity:.55 }
   .mark i:nth-child(2){ height: 14px }
   .mark i:nth-child(3){ height: 18px }
   .mark i:nth-child(4){ height: 11px; opacity:.75 }
-  nav .links { display: flex; gap: 24px; margin-left: auto; font-size: 13.5px; color: var(--text-2); }
+  nav .links { display: flex; gap: 26px; margin-left: auto; font-size: 13.5px; color: var(--text-2); }
   nav .links a:hover { color: var(--text); }
   .btn {
     display: inline-flex; align-items: center; gap: 8px;
@@ -77,188 +89,250 @@
     font-size: 13.5px; font-weight: 600;
     background: var(--accent); color: #1A0D06;
     transition: transform .15s ease, filter .15s ease;
-    white-space: nowrap;
+    white-space: nowrap; border: 0; cursor: pointer;
   }
   .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
-  .btn.ghost {
-    background: transparent; color: var(--text);
-    border: 1px solid var(--hairline-strong);
-  }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--hairline-strong); }
   .btn.ghost:hover { border-color: rgba(255,255,255,.3); }
   nav .btn { padding: 8px 16px; }
+  .ver-chip { font-size: 11.5px; color: var(--text-3); border: 1px solid var(--hairline); border-radius: 999px; padding: 4px 10px; }
 
   /* ---------- hero ---------- */
-  .hero { position: relative; padding: 96px 0 40px; overflow: hidden; }
-  .glow {
-    position: absolute; pointer-events: none; filter: blur(90px); opacity: .5;
-    border-radius: 50%;
-  }
-  .glow.a { width: 560px; height: 560px; background: radial-gradient(circle, rgba(232,150,95,.5), transparent 65%); top: -180px; right: -120px; }
-  .glow.b { width: 480px; height: 480px; background: radial-gradient(circle, rgba(90,160,255,.28), transparent 65%); top: 120px; left: -220px; }
-  .glow.c { width: 380px; height: 380px; background: radial-gradient(circle, rgba(79,240,165,.16), transparent 65%); bottom: -160px; right: 30%; }
-  .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; position: relative; }
-  .kicker {
+  .hero { position: relative; padding: 104px 0 56px; overflow: hidden; }
+  .glow { position: absolute; pointer-events: none; filter: blur(100px); opacity: .38; border-radius: 50%; }
+  .glow.a { width: 620px; height: 620px; background: radial-gradient(circle, rgba(232,150,95,.45), transparent 65%); top: -260px; right: -160px; }
+  .glow.b { width: 500px; height: 500px; background: radial-gradient(circle, rgba(90,160,255,.22), transparent 65%); top: 160px; left: -260px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.04fr .96fr; gap: 60px; align-items: center; position: relative; }
+  .release-pill {
     display: inline-flex; align-items: center; gap: 8px;
-    font-size: 12px; font-weight: 600; letter-spacing: .4px;
-    color: var(--accent-soft); text-transform: uppercase;
-    margin-bottom: 18px;
+    font-size: 12.5px; color: var(--text-2);
+    border: 1px solid var(--hairline); border-radius: 999px;
+    padding: 6px 14px 6px 10px; margin-bottom: 22px;
+    background: rgba(255,255,255,.02);
+    transition: border-color .15s ease;
   }
-  .kicker::before { content: ""; width: 18px; height: 2px; border-radius: 2px; background: var(--accent); }
+  .release-pill:hover { border-color: var(--hairline-strong); }
+  .release-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--aurora); box-shadow: 0 0 10px rgba(79,240,165,.7); }
+  .release-pill b { color: var(--text); font-weight: 600; }
   h1 {
-    font-size: clamp(44px, 6.2vw, 76px);
-    line-height: 1.02; letter-spacing: -0.03em; font-weight: 800;
+    font-size: clamp(46px, 6.4vw, 80px);
+    line-height: 1.0; letter-spacing: -0.035em; font-weight: 800;
   }
   h1 .accent { color: var(--accent-soft); }
-  .hero p.lede {
-    margin-top: 22px; font-size: 17px; line-height: 1.6; color: var(--text-2); max-width: 46ch;
-  }
+  .hero p.lede { margin-top: 22px; font-size: 17px; line-height: 1.6; color: var(--text-2); max-width: 46ch; }
   .hero .cta-row { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
   .hero .cta-row .btn { padding: 13px 26px; font-size: 15px; }
-  .hero .fine { margin-top: 16px; font-size: 12.5px; color: var(--text-3); display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero .fine { margin-top: 18px; font-size: 12.5px; color: var(--text-3); display: flex; gap: 14px; flex-wrap: wrap; }
   .hero .fine span { display: inline-flex; align-items: center; gap: 6px; }
   .hero .fine svg { width: 13px; height: 13px; opacity: .7; }
 
-  .hero-visual { position: relative; min-height: 420px; }
+  .hero-visual { position: relative; min-height: 430px; }
   .hero-visual .card {
-    position: absolute; right: 0; top: 40px; width: min(100%, 520px);
-    border-radius: 18px; overflow: hidden;
-    box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 2px 0 rgba(255,255,255,.06) inset;
+    position: absolute; right: 0; top: 48px; width: min(100%, 530px);
+    border-radius: 16px; overflow: hidden;
+    box-shadow: 0 30px 90px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.07) inset;
     border: 1px solid var(--hairline);
   }
-  .hero-visual .card img { width: 100%; }
   .hero-visual .pill {
-    position: absolute; left: -10px; top: -14px; width: 220px;
-    filter: drop-shadow(0 14px 30px rgba(90,160,255,.25));
+    position: absolute; left: -12px; top: -10px; width: 224px;
+    filter: drop-shadow(0 14px 30px rgba(90,160,255,.22));
     animation: float 7s ease-in-out infinite;
   }
   @keyframes float { 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-8px) } }
 
-  /* ---------- badges ---------- */
-  .badges { padding: 26px 0 10px; }
-  .badges .wrap { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-  .badge {
+  /* ---------- works everywhere strip ---------- */
+  .apps { padding: 18px 0 6px; }
+  .apps .wrap { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .apps .label { font-size: 12px; letter-spacing: .4px; text-transform: uppercase; color: var(--text-3); margin-right: 6px; }
+  .chip {
     font-size: 12.5px; color: var(--text-2);
-    border: 1px solid var(--hairline); border-radius: 999px;
-    padding: 7px 14px; background: rgba(255,255,255,.02);
+    border: 1px solid var(--hairline); border-radius: 8px;
+    padding: 6px 11px; background: rgba(255,255,255,.02);
   }
-  .badge b { color: var(--text); font-weight: 600; }
+
+  /* ---------- pill stage ---------- */
+  .stage-section { padding: 72px 0 8px; }
+  .stage {
+    position: relative; border: 1px solid var(--hairline); border-radius: 24px;
+    background:
+      radial-gradient(80% 120% at 50% -30%, rgba(255,255,255,.05), transparent 60%),
+      var(--surface);
+    padding: 56px 24px 40px; text-align: center; overflow: hidden;
+  }
+  .stage .gridbg { opacity: .6; }
+  .stage .pills { position: relative; height: 150px; display: grid; place-items: center; }
+  .stage .pills img {
+    position: absolute; width: 236px; opacity: 0; transform: translateY(6px) scale(.98);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .stage .pills img.on { opacity: 1; transform: none; }
+  .stage .caption { margin-top: 18px; font-size: 14px; color: var(--text-2); min-height: 20px; }
+  .stage .caption b { color: var(--text); font-weight: 600; }
+  .dots { display: flex; gap: 8px; justify-content: center; margin-top: 18px; }
+  .dots button {
+    width: 8px; height: 8px; border-radius: 50%; border: 0; cursor: pointer;
+    background: rgba(255,255,255,.18); transition: background .2s ease;
+  }
+  .dots button.on { background: var(--accent-soft); }
+  .stage .hint { margin-top: 22px; font-size: 11.5px; color: var(--text-3); }
 
   /* ---------- sections ---------- */
-  section { padding: 88px 0; }
-  .section-head { max-width: 640px; margin-bottom: 44px; }
-  h2 { font-size: clamp(28px, 3.6vw, 42px); letter-spacing: -0.02em; font-weight: 750; }
+  section { padding: 92px 0; }
+  .section-head { max-width: 660px; margin-bottom: 46px; }
+  .label {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11.5px; font-weight: 650; letter-spacing: .6px; text-transform: uppercase;
+    color: var(--accent-soft); margin-bottom: 16px;
+  }
+  .label::before { content: ""; width: 16px; height: 2px; border-radius: 2px; background: var(--accent); }
+  h2 { font-size: clamp(30px, 3.8vw, 44px); letter-spacing: -0.025em; font-weight: 760; line-height: 1.08; }
   .section-head p { margin-top: 14px; color: var(--text-2); font-size: 15.5px; line-height: 1.65; }
 
-  /* feature grid */
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .feature {
+  /* ---------- bento ---------- */
+  .bento {
+    display: grid; gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-areas:
+      "ask  ask  dict"
+      "trans notes styles"
+      "priv priv engines";
+  }
+  .cell {
+    border: 1px solid var(--hairline); border-radius: var(--radius);
     background: linear-gradient(180deg, var(--surface-2), var(--surface));
-    border: 1px solid var(--hairline);
-    border-radius: var(--radius);
-    padding: 22px; display: flex; flex-direction: column; gap: 12px;
-    transition: transform .18s ease, border-color .18s ease;
+    padding: 24px; display: flex; flex-direction: column; gap: 12px;
+    transition: border-color .18s ease, transform .18s ease;
+    min-width: 0;
   }
-  .feature:hover { transform: translateY(-3px); border-color: var(--hairline-strong); }
-  .feature .icon {
-    width: 38px; height: 38px; border-radius: 11px;
-    display: grid; place-items: center;
-    background: rgba(232,150,95,.10);
-    color: var(--accent-soft);
-  }
-  .feature .icon svg { width: 19px; height: 19px; }
-  .feature h3 { font-size: 16.5px; font-weight: 650; letter-spacing: -0.01em; }
-  .feature p { font-size: 13.5px; line-height: 1.6; color: var(--text-2); }
-  .feature .shot {
-    margin-top: auto; border-radius: 12px; overflow: hidden;
-    border: 1px solid var(--hairline); background: #0D0E11;
-  }
-  .feature .shot img { width: 100%; }
-  .feature .shot.pillbox { display: grid; place-items: center; padding: 26px 10px; min-height: 96px;
-    background: radial-gradient(120% 140% at 30% 0%, rgba(90,160,255,.10), transparent 60%), #0D0E11; }
-  .feature .shot.pillbox img { width: 190px; }
-  .feature .shot.greenbox { background: radial-gradient(120% 140% at 30% 0%, rgba(79,240,165,.10), transparent 60%), #0D0E11; }
+  .cell:hover { border-color: var(--hairline-strong); transform: translateY(-2px); }
+  .cell .tag { font-size: 11px; font-weight: 650; letter-spacing: .5px; text-transform: uppercase; color: var(--text-3); }
+  .cell h3 { font-size: 17.5px; font-weight: 680; letter-spacing: -0.01em; }
+  .cell p { font-size: 13.5px; line-height: 1.6; color: var(--text-2); }
+  .cell .shot { margin-top: auto; border-radius: 12px; overflow: hidden; border: 1px solid var(--hairline); background: #0D0E11; }
+  .cell .shot img { width: 100%; display: block; }
+  .cell.ask { grid-area: ask; }
+  .cell.dict { grid-area: dict; }
+  .cell.trans { grid-area: trans; }
+  .cell.notes { grid-area: notes; }
+  .cell.styles { grid-area: styles; }
+  .cell.priv { grid-area: priv; }
+  .cell.engines { grid-area: engines; }
+  .cell.ask .shot { aspect-ratio: 16/8.4; overflow: hidden; }
+  .cell.ask .shot img { height: 100%; object-fit: cover; object-position: top; }
+  .pillbox { display: grid; place-items: center; padding: 22px 10px; }
+  .pillbox img { width: 180px; }
+  .pillbox.blue { background: radial-gradient(120% 140% at 30% 0%, rgba(90,160,255,.10), transparent 60%), #0D0E11; }
+  .pillbox.green { background: radial-gradient(120% 140% at 30% 0%, rgba(79,240,165,.10), transparent 60%), #0D0E11; }
+  .cell.priv { flex-direction: row-reverse; align-items: center; gap: 28px; }
+  .cell.priv .text { flex: 1.1; display: flex; flex-direction: column; gap: 10px; }
+  .cell.priv .shot { flex: 1; margin-top: 0; }
+  .privlist { display: grid; gap: 10px; margin-top: 4px; }
+  .privlist div { display: flex; gap: 10px; font-size: 13px; color: var(--text-2); }
+  .privlist svg { flex: none; width: 16px; height: 16px; color: var(--aurora); margin-top: 1px; }
+  .engines ul { list-style: none; display: grid; gap: 10px; margin-top: 6px; }
+  .engines li { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--text-2); }
+  .engines li b { color: var(--text); font-weight: 600; }
+  .engines li span { color: var(--text-3); font-size: 12px; }
 
-  /* showcase */
-  .showcase { display: grid; grid-template-columns: 1fr; gap: 18px; }
-  .window {
-    border-radius: var(--radius); overflow: hidden; position: relative;
-    border: 1px solid var(--hairline);
-    box-shadow: 0 40px 120px rgba(0,0,0,.5);
-  }
+  /* ---------- showcase ---------- */
+  .window { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--hairline); box-shadow: 0 40px 120px rgba(0,0,0,.5); }
   .window img { width: 100%; }
-  .showcase .caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 6px; }
-  .showcase .caption h3 { font-size: 17px; font-weight: 650; }
+  .showcase .caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 16px 6px 0; }
+  .showcase .caption h3 { font-size: 17px; font-weight: 660; }
   .showcase .caption span { color: var(--text-3); font-size: 12.5px; }
 
-  /* steps */
-  .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; counter-reset: step; }
-  .step {
-    border: 1px solid var(--hairline); border-radius: var(--radius);
-    background: rgba(255,255,255,.02); padding: 26px;
-  }
-  .step .n {
-    font-size: 12px; font-weight: 700; color: var(--accent-soft); letter-spacing: .5px;
-    text-transform: uppercase;
-  }
-  .step h3 { margin-top: 10px; font-size: 17px; font-weight: 650; }
+  /* ---------- steps ---------- */
+  .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+  .step { border: 1px solid var(--hairline); border-radius: var(--radius); background: rgba(255,255,255,.02); padding: 28px; }
+  .step .n { font-size: 12px; font-weight: 700; color: var(--accent-soft); letter-spacing: .5px; text-transform: uppercase; }
+  .step h3 { margin-top: 10px; font-size: 18px; font-weight: 660; }
   .step p { margin-top: 8px; font-size: 13.5px; color: var(--text-2); line-height: 1.6; }
-  .keys { display: flex; gap: 6px; margin-top: 16px; flex-wrap: wrap; }
+  .keys { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
   .key {
-    font-size: 12px; font-weight: 600; padding: 5px 10px;
-    border-radius: 8px; border: 1px solid var(--hairline-strong);
-    background: linear-gradient(180deg, #232529, #1A1B1F);
-    box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 2px 4px rgba(0,0,0,.35);
+    font-size: 13px; font-weight: 600; padding: 7px 13px;
+    border-radius: 9px; border: 1px solid var(--hairline-strong);
+    background: linear-gradient(180deg, #232529, #17181C);
+    box-shadow: 0 1px 0 rgba(255,255,255,.10) inset, 0 3px 8px rgba(0,0,0,.4);
   }
 
-  /* privacy */
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-  .split .list { display: grid; gap: 16px; margin-top: 26px; }
-  .split .list div { display: flex; gap: 14px; }
-  .split .list svg { flex: none; width: 20px; height: 20px; color: var(--aurora); margin-top: 2px; }
-  .split .list b { font-weight: 650; font-size: 14.5px; }
-  .split .list p { color: var(--text-2); font-size: 13.5px; line-height: 1.55; margin-top: 3px; }
-  .split .shot { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--hairline); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
-  .split .shot img { width: 100%; }
+  /* ---------- faq ---------- */
+  .faq { display: grid; gap: 10px; max-width: 760px; }
+  details {
+    border: 1px solid var(--hairline); border-radius: 14px;
+    background: rgba(255,255,255,.02); overflow: hidden;
+  }
+  summary {
+    list-style: none; cursor: pointer; padding: 18px 20px;
+    font-size: 14.5px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--text-3); font-weight: 400; font-size: 18px; transition: transform .2s ease; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details .a { padding: 0 20px 18px; color: var(--text-2); font-size: 13.5px; line-height: 1.65; }
+  details .a code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--text); }
 
-  /* download */
+  /* ---------- download ---------- */
   .download-card {
-    border: 1px solid var(--hairline-strong); border-radius: 28px;
-    padding: 48px; text-align: center; position: relative; overflow: hidden;
+    border: 1px solid var(--hairline-strong); border-radius: 26px;
+    padding: 52px; text-align: center; position: relative; overflow: hidden;
     background:
-      radial-gradient(60% 120% at 50% -20%, rgba(232,150,95,.16), transparent 60%),
+      radial-gradient(60% 120% at 50% -20%, rgba(232,150,95,.15), transparent 60%),
       linear-gradient(180deg, var(--surface-2), var(--surface));
   }
-  .download-card h2 { font-size: clamp(26px, 3.2vw, 36px); }
+  .download-card h2 { font-size: clamp(28px, 3.4vw, 40px); }
   .download-card .sub { color: var(--text-2); margin-top: 12px; font-size: 14.5px; }
-  .download-card .btn { margin-top: 28px; padding: 14px 32px; font-size: 15.5px; }
-  .download-card .meta {
-    margin-top: 26px; display: flex; gap: 22px; justify-content: center; flex-wrap: wrap;
-    color: var(--text-3); font-size: 12.5px;
-  }
+  .download-card .btn { margin-top: 28px; padding: 14px 34px; font-size: 15.5px; }
+  .download-card .meta { margin-top: 26px; display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; color: var(--text-3); font-size: 12.5px; }
   .download-card .sha { margin-top: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--text-3); word-break: break-all; }
-  .install { margin-top: 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: left; }
-  .install div { border: 1px solid var(--hairline); border-radius: 14px; padding: 14px 16px; font-size: 12.8px; color: var(--text-2); background: rgba(0,0,0,.18); }
+  .install { margin-top: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: left; }
+  .install div { border: 1px solid var(--hairline); border-radius: 14px; padding: 15px 16px; font-size: 12.8px; color: var(--text-2); background: rgba(0,0,0,.18); }
   .install b { display: block; color: var(--text); font-size: 13px; margin-bottom: 4px; }
 
-  footer { border-top: 1px solid var(--hairline); padding: 36px 0 48px; color: var(--text-3); font-size: 12.5px; }
-  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
-  footer a { color: var(--text-2); }
-  footer a:hover { color: var(--text); }
+  /* ---------- footer ---------- */
+  footer { border-top: 1px solid var(--hairline); padding: 44px 0 56px; color: var(--text-3); font-size: 12.5px; }
+  footer .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
+  footer h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--text-3); margin-bottom: 12px; }
+  footer .col a { display: block; padding: 4px 0; color: var(--text-2); }
+  footer .col a:hover { color: var(--text); }
+  footer .brandline { display: flex; align-items: center; gap: 10px; font-weight: 650; color: var(--text); font-size: 14px; }
+  footer .tagline { margin-top: 10px; max-width: 34ch; line-height: 1.6; }
+  footer .bottom { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--hairline); display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+
+  /* reveal on scroll — progressive enhancement only: without JS (or if the
+     observer is throttled/unsupported) everything is visible by default. */
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .hero-visual .pill { animation: none; }
+    html { scroll-behavior: auto; }
+  }
 
   @media (max-width: 960px) {
+    .hero { padding-top: 76px; }
     .hero .wrap { grid-template-columns: 1fr; }
-    .hero-visual { min-height: 320px; margin-top: 10px; }
+    .hero-visual { min-height: 330px; margin-top: 8px; }
     .hero-visual .card { position: relative; top: 0; width: 100%; }
-    .hero-visual .pill { top: -22px; left: 4px; width: 180px; }
-    .grid { grid-template-columns: 1fr 1fr; }
+    .hero-visual .pill { top: -24px; left: 4px; width: 182px; }
+    .bento {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas:
+        "ask ask"
+        "dict trans"
+        "notes styles"
+        "priv priv"
+        "engines engines";
+    }
+    .cell.priv { flex-direction: column; align-items: stretch; }
     .steps, .install { grid-template-columns: 1fr; }
-    .split { grid-template-columns: 1fr; }
     nav .links { display: none; }
+    footer .cols { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 620px) {
-    .grid { grid-template-columns: 1fr; }
-    .download-card { padding: 30px 20px; }
-    .hero { padding-top: 64px; }
+    .bento { grid-template-columns: 1fr; grid-template-areas: "ask" "dict" "trans" "notes" "styles" "priv" "engines"; }
+    .download-card { padding: 32px 20px; }
+    footer .cols { grid-template-columns: 1fr; }
+    .stage { padding: 40px 16px 30px; }
   }
 </style>
 </head>
@@ -273,17 +347,22 @@
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
       <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
       <a href="https://github.com/Nicemann1/dictify-releases">Releases</a>
     </div>
+    <span class="ver-chip">v1.0.0</span>
     <a class="btn" href="#download">Download</a>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="glow a"></div><div class="glow b"></div><div class="glow c"></div>
+  <div class="gridbg"></div>
+  <div class="glow a"></div><div class="glow b"></div>
   <div class="wrap">
     <div>
-      <div class="kicker">Native macOS · Free · On-device</div>
+      <a class="release-pill" href="https://github.com/Nicemann1/dictify-releases/releases/latest">
+        <span class="dot"></span><b>1.0.0</b> is out — free for macOS 26+
+      </a>
       <h1>Speak,<br><span class="accent">don’t type.</span></h1>
       <p class="lede">Dictify turns your voice into clean, punctuated text in any app — then translates by voice, answers questions out loud, and keeps what matters in a private notes library. It runs on your Mac, not in a cloud.</p>
       <div class="cta-row">
@@ -299,70 +378,108 @@
       </div>
     </div>
     <div class="hero-visual">
-      <img class="pill" src="assets/pill-ask.png" alt="Dictify listening pill with the blue Ask aura">
-      <div class="card"><img src="assets/answer-web.png" alt="An Ask Anything answer card with web results"></div>
+      <img class="pill" src="assets/pill-ask.png" width="224" height="81" alt="Dictify listening pill with the blue Ask aura">
+      <div class="card"><img src="assets/answer-web.png" width="1280" height="680" alt="An Ask Anything answer card with a numbered list"></div>
     </div>
   </div>
 </header>
 
-<div class="badges">
+<div class="apps">
   <div class="wrap">
-    <span class="badge"><b>Fn</b> to dictate</span>
-    <span class="badge"><b>Fn + Shift</b> to translate</span>
-    <span class="badge"><b>Fn + Space</b> to ask</span>
-    <span class="badge">Whisper · Parakeet · OmniASR engines</span>
-    <span class="badge">Uyghur · Türkçe · English · 中文</span>
+    <span class="label">Types into</span>
+    <span class="chip">Mail</span><span class="chip">Notes</span><span class="chip">Messages</span>
+    <span class="chip">Slack</span><span class="chip">VS Code</span><span class="chip">Cursor</span>
+    <span class="chip">Word</span><span class="chip">ChatGPT</span><span class="chip">Claude</span>
+    <span class="chip">…anything with a text field</span>
   </div>
 </div>
 
+<section class="stage-section" aria-label="The pill, up close">
+  <div class="wrap">
+    <div class="stage reveal">
+      <div class="gridbg"></div>
+      <div class="pills" id="pillStage">
+        <img src="assets/pill-dictate.png" width="236" height="85" class="on" alt="Dictation pill with live waveform">
+        <img src="assets/pill-cleaning.png" width="236" height="85" alt="Cleaning pill with orange ring">
+        <img src="assets/pill-ask.png" width="236" height="85" alt="Ask pill with blue smoke aura">
+        <img src="assets/pill-thinking.png" width="236" height="85" alt="Thinking pill with blue ring and dots">
+        <img src="assets/pill-translate.png" width="236" height="138" alt="Translate pill with green smoke aura">
+        <img src="assets/pill-translating.png" width="236" height="85" alt="Translating pill with green ring">
+      </div>
+      <p class="caption" id="pillCaption"><b>Listening</b> — press Fn and speak</p>
+      <div class="dots" id="pillDots" role="tablist" aria-label="Pill states"></div>
+      <p class="hint">One tiny pill does all of it. These are live captures, not mockups.</p>
+    </div>
+  </div>
+</section>
+
 <section id="features">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
+      <div class="label">01 · Features</div>
       <h2>One key. Everything your voice is for.</h2>
-      <p>Dictation, translation and answers share the same tiny pill that floats next to your cursor. Press, speak, done — the text lands where you were typing.</p>
+      <p>Dictation, translation and answers share the same pill that floats next to your cursor. Press, speak, done — the text lands where you were typing.</p>
     </div>
 
-    <div class="grid">
-      <div class="feature">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></div>
-        <h3>Dictation that cleans itself</h3>
-        <p>Press Fn and talk. Fillers vanish, punctuation lands, and the cleaned text is typed into whatever app you were using.</p>
-        <div class="shot pillbox"><img src="assets/pill-dictate.png" alt="Dictation pill with live waveform"></div>
+    <div class="bento">
+      <div class="cell ask reveal">
+        <div class="tag">Ask Anything · Fn + Space</div>
+        <h3>Questions get answers, not tabs.</h3>
+        <p>Web search, Wikipedia, weather, timers, calendar and reminders — composed into one card you can insert, copy, or save to Notes. Recommendations come back as tidy numbered lists.</p>
+        <div class="shot"><img src="assets/answer-web.png" width="1280" height="680" loading="lazy" alt="An Ask Anything answer card with a numbered list"></div>
       </div>
 
-      <div class="feature">
-        <div class="icon" style="color:var(--blue);background:rgba(90,160,255,.10)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg></div>
-        <h3>Ask anything, out loud</h3>
-        <p>Press Fn + Space. Web search, Wikipedia, weather, timers, calendar and reminders — the answer returns in a card you can insert, copy, or save.</p>
-        <div class="shot"><img src="assets/answer-weather.png" alt="A weather answer card"></div>
+      <div class="cell dict reveal">
+        <div class="tag">Dictation · Fn</div>
+        <h3>Cleans itself</h3>
+        <p>Fillers vanish, punctuation lands, and the text is typed into whatever app you were using.</p>
+        <div class="shot pillbox"><img src="assets/pill-dictate.png" width="180" height="65" loading="lazy" alt="Dictation pill with live waveform"></div>
       </div>
 
-      <div class="feature">
-        <div class="icon" style="color:var(--aurora);background:rgba(79,240,165,.10)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></div>
-        <h3>Translation by voice</h3>
-        <p>Press Fn + Shift. Speak in any supported language and the translation is typed in place — the pill turns aurora green and gets out of the way.</p>
-        <div class="shot pillbox greenbox"><img src="assets/pill-translate.png" alt="Translate pill with green smoke aura"></div>
+      <div class="cell trans reveal">
+        <div class="tag">Translate · Fn + Shift</div>
+        <h3>Say it here, type it there</h3>
+        <p>Speak in one language, get another — the pill turns aurora green while it works.</p>
+        <div class="shot pillbox green"><img src="assets/pill-translate.png" width="180" height="105" loading="lazy" alt="Translate pill with green smoke aura"></div>
       </div>
 
-      <div class="feature">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v18H4z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg></div>
-        <h3>Notes that keep the good stuff</h3>
-        <p>Save any answer into a searchable library with its sources. Write your own notes, export everything as Markdown — it all stays on this Mac.</p>
-        <div class="shot"><img src="assets/notes.jpg" alt="The Notes library with a saved answer"></div>
+      <div class="cell notes reveal">
+        <div class="tag">Notes · ⌃⌥N</div>
+        <h3>The good stuff, kept</h3>
+        <p>Save any answer with its sources into a searchable library. Export everything as Markdown.</p>
+        <div class="shot"><img src="assets/notes.jpg" width="1800" height="1188" loading="lazy" alt="The Notes library with a saved answer"></div>
       </div>
 
-      <div class="feature">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c1.5-4 4-6 7-6s5.5 2 7 6"/></svg></div>
-        <h3>Souls &amp; Skills</h3>
-        <p>Pick a writing style — short and direct, warm, formal — and teach Dictify custom skills like “make this formal” or “translate to Uyghur”.</p>
-        <div class="shot"><img src="assets/souls.jpg" alt="Souls: writing style presets"></div>
+      <div class="cell styles reveal">
+        <div class="tag">Souls &amp; Skills</div>
+        <h3>Your voice, your rules</h3>
+        <p>Writing styles — short, warm, formal — and custom skills like “make this formal” or “translate to Uyghur”.</p>
+        <div class="shot"><img src="assets/souls.jpg" width="1800" height="1188" loading="lazy" alt="Souls: writing style presets"></div>
       </div>
 
-      <div class="feature">
-        <div class="icon" style="color:var(--text-2);background:rgba(255,255,255,.06)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-        <h3>Private by design</h3>
-        <p>Speech recognition and cleanup run on your Mac. Model packs download only when you choose them; cloud AI is optional and needs your own key.</p>
-        <div class="shot"><img src="assets/models.jpg" alt="Model manager with on-device engines"></div>
+      <div class="cell priv reveal">
+        <div class="text">
+          <div class="tag">02 · Privacy</div>
+          <h3>Your voice never leaves your Mac.</h3>
+          <div class="privlist">
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span><b>Local speech engines</b> — recognition and cleanup run on your hardware.</span></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span><b>Models download on request</b> — nothing is fetched until you pick it.</span></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span><b>No accounts, no telemetry</b> — cloud AI is optional and BYO-key.</span></div>
+          </div>
+        </div>
+        <div class="shot"><img src="assets/models.jpg" width="1800" height="1188" loading="lazy" alt="Model manager with on-device engines"></div>
+      </div>
+
+      <div class="cell engines reveal">
+        <div class="tag">Engines</div>
+        <h3>Built for three alphabets</h3>
+        <ul>
+          <li><b>Whisper Turbo</b><span>99 languages</span></li>
+          <li><b>Parakeet v3</b><span>fast, EN/EU</span></li>
+          <li><b>Nemotron</b><span>streaming</span></li>
+          <li><b>OmniASR Uyghur</b><span>ئۇيغۇرچە</span></li>
+        </ul>
+        <p style="margin-top:10px">Switch engines anytime with ⌃⌥E.</p>
       </div>
     </div>
   </div>
@@ -370,34 +487,35 @@
 
 <section>
   <div class="wrap showcase">
-    <div class="window"><img src="assets/home.jpg" alt="Dictify Home: stats, activity chart and shortcuts"></div>
-    <div class="caption"><h3>Your voice, measured</h3><span>Home — words dictated, time saved, daily activity</span></div>
+    <div class="window reveal"><img src="assets/home.jpg" width="1800" height="1188" loading="lazy" alt="Dictify Home: stats, activity chart and shortcuts"></div>
+    <div class="caption reveal"><h3>Your voice, measured</h3><span>Home — words dictated, time saved, daily activity</span></div>
   </div>
 </section>
 
 <section id="how">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
+      <div class="label">03 · How it works</div>
       <h2>Three shortcuts. No new habits.</h2>
-      <p>Dictify waits in the menu bar. There is no window to switch to and no mode to remember — just the key you already press.</p>
+      <p>Dictify waits in the menu bar. No window to switch to, no mode to remember — just the key you already press.</p>
     </div>
     <div class="steps">
-      <div class="step">
+      <div class="step reveal">
         <div class="n">01 · Dictate</div>
         <h3>Press Fn and speak</h3>
-        <p>Press again to stop. Cleaned text is typed into the field you were using — Mail, Notes, Slack, your editor, anywhere.</p>
+        <p>Press again to stop. Cleaned text lands in the field you were using — Mail, Notes, Slack, your editor, anywhere.</p>
         <div class="keys"><span class="key">Fn</span></div>
       </div>
-      <div class="step">
+      <div class="step reveal">
         <div class="n">02 · Translate</div>
         <h3>Fn + Shift</h3>
-        <p>Speak in one language, type in another. The target can be pinned per session from the pill’s badge.</p>
+        <p>Speak in one language, type in another. Pin the target per session from the pill’s badge.</p>
         <div class="keys"><span class="key">Fn</span><span class="key">⇧ Shift</span></div>
       </div>
-      <div class="step">
+      <div class="step reveal">
         <div class="n">03 · Ask</div>
         <h3>Fn + Space</h3>
-        <p>Questions, searches, timers, weather, “save a note…” — the answer floats in a card and can drop straight into your text.</p>
+        <p>Questions, searches, timers, weather, “save a note…” — the answer floats in a card and drops straight into your text.</p>
         <div class="keys"><span class="key">Fn</span><span class="key">Space</span></div>
       </div>
     </div>
@@ -405,24 +523,55 @@
 </section>
 
 <section id="privacy">
-  <div class="wrap split">
-    <div>
-      <div class="kicker">On-device first</div>
-      <h2>Your voice never leaves your Mac.</h2>
-      <p class="section-head" style="margin-bottom:0;margin-top:14px;color:var(--text-2);font-size:15.5px;line-height:1.65">No accounts, no telemetry, no dashboards watching you. Every core feature works offline with local models.</p>
-      <div class="list">
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><div><b>Local speech engines</b><p>Whisper, Parakeet and the Uyghur OmniASR engine run on your hardware — models download only when you pick them.</p></div></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><div><b>Cleanup on-device</b><p>Short dictations are cleaned by built-in rules; longer ones use a local model. Cloud AI is opt-in, bring-your-own-key.</p></div></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><div><b>Your data stays yours</b><p>History and notes live in a local folder you control, with plain-Markdown export.</p></div></div>
-      </div>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="label">04 · Privacy</div>
+      <h2>On-device first. Cloud optional.</h2>
+      <p>Every core feature works offline. When you do add a cloud key — for stronger AI cleanup or web answers — it is your key, your provider, your choice.</p>
     </div>
-    <div class="shot"><img src="assets/skills.jpg" alt="Skills: custom prompts matched from what you say"></div>
+    <div class="window reveal"><img src="assets/skills.jpg" width="1800" height="1188" loading="lazy" alt="Skills: custom prompts matched from what you say"></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="label">05 · Questions</div>
+      <h2>Everything people ask.</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal">
+        <summary>What do I need to run Dictify?</summary>
+        <div class="a">A Mac on <b>macOS 26.0 or later</b> (Apple Silicon or Intel) and about 1 GB for the free models you choose. The app itself is ~21 MB; language models download separately inside the app.</div>
+      </details>
+      <details class="reveal">
+        <summary>Why does it ask for Microphone, Accessibility and Input Monitoring?</summary>
+        <div class="a">Microphone hears you; Accessibility types the text into the focused field; Input Monitoring listens for the Fn / ⌃⌥ shortcuts system-wide. All three are required for dictation to work outside Dictify’s own windows. Nothing is recorded in the background — the mic only opens during a session.</div>
+      </details>
+      <details class="reveal">
+        <summary>Does it work offline?</summary>
+        <div class="a">Yes. Speech recognition and cleanup run on your Mac. Web-answer questions need the internet; everything else — dictation, translation with local models, Notes — works in airplane mode.</div>
+      </details>
+      <details class="reveal">
+        <summary>Which languages are supported?</summary>
+        <div class="a">Whisper covers English, Türkçe, 中文, Deutsch, Español and ~90 more with automatic detection. Parakeet adds a faster path for 25 European languages, and <b>OmniASR Uyghur</b> handles Uyghur with its native Arabic script.</div>
+      </details>
+      <details class="reveal">
+        <summary>Is any of my data sent anywhere?</summary>
+        <div class="a">No accounts, no analytics. Dictation, history and notes stay in a local folder. Cloud AI and web search are off unless you add your own key or provider in Settings → AI Brain.</div>
+      </details>
+      <details class="reveal">
+        <summary>How do updates work?</summary>
+        <div class="a">Dictify uses Sparkle for updates. Automatic checks are <b>off by default</b> — turn them on in Settings → General → Updates, or use “Check for Updates…” any time. Each update is signed and notarized just like the download.</div>
+      </details>
+    </div>
   </div>
 </section>
 
 <section id="download">
   <div class="wrap">
-    <div class="download-card">
+    <div class="download-card reveal">
+      <!-- Single source of truth for the download block: bump version, URL and SHA together. -->
       <h2>Dictify 1.0.0</h2>
       <p class="sub">Free download · macOS 26 or later · Apple Silicon &amp; Intel</p>
       <a class="btn" href="https://github.com/Nicemann1/dictify-releases/releases/latest">Download the DMG
@@ -443,13 +592,94 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Dictify · Made for people who think faster than they type.</span>
-    <span>
-      <a href="https://github.com/Nicemann1/dictify-releases/releases">All versions</a> ·
-      <a href="https://github.com/Nicemann1/dictify-releases">Releases repo</a>
-    </span>
+    <div class="cols">
+      <div>
+        <div class="brandline"><span class="mark"><i></i><i></i><i></i><i></i></span> Dictify</div>
+        <p class="tagline">Made for people who think faster than they type. Built for Uyghur, Türkçe and English speakers.</p>
+      </div>
+      <div class="col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#download">Download</a>
+      </div>
+      <div class="col">
+        <h4>Releases</h4>
+        <a href="https://github.com/Nicemann1/dictify-releases/releases">All versions</a>
+        <a href="https://github.com/Nicemann1/dictify-releases">Releases repo</a>
+        <a href="#privacy">Privacy</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 Dictify</span>
+      <span>ئۇيغۇرچە · Türkçe · English · 中文</span>
+    </div>
   </div>
 </footer>
+
+<script>
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // reveal on scroll — with a hard fallback so content can never stay hidden
+  var revealEls = document.querySelectorAll('.reveal');
+  function revealAll() { revealEls.forEach(function (el) { el.classList.add('in'); }); }
+  if (!reduced && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function (el) { io.observe(el); });
+    setTimeout(revealAll, 1400); // throttled/occluded webviews: never blank
+  } else {
+    revealAll();
+  }
+
+  // pill state switcher
+  var stage = document.getElementById('pillStage');
+  var caption = document.getElementById('pillCaption');
+  var dots = document.getElementById('pillDots');
+  if (!stage || !caption || !dots) return;
+  var imgs = Array.prototype.slice.call(stage.querySelectorAll('img'));
+  var labels = [
+    '<b>Listening</b> — press Fn and speak',
+    '<b>Cleaning</b> — fillers out, punctuation in',
+    '<b>Listening</b> — press Fn + Space to ask',
+    '<b>Thinking</b> — searching and composing',
+    '<b>Listening</b> — press Fn + Shift to translate',
+    '<b>Translating</b> — aurora green while it works'
+  ];
+  var current = 0;
+  var timer = null;
+
+  imgs.forEach(function (img, i) {
+    var b = document.createElement('button');
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-label', 'Pill state ' + (i + 1));
+    if (i === 0) b.className = 'on';
+    b.addEventListener('click', function () { show(i); restart(); });
+    dots.appendChild(b);
+  });
+
+  function show(i) {
+    current = i;
+    imgs.forEach(function (img, j) { img.classList.toggle('on', j === i); });
+    Array.prototype.forEach.call(dots.children, function (d, j) { d.classList.toggle('on', j === i); });
+    caption.innerHTML = labels[i];
+  }
+  function tick() { show((current + 1) % imgs.length); }
+  function restart() { if (timer) clearInterval(timer); if (!reduced) timer = setInterval(tick, 2400); }
+
+  stage.addEventListener('mouseenter', function () { if (timer) clearInterval(timer); timer = null; });
+  stage.addEventListener('mouseleave', restart);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { if (timer) clearInterval(timer); timer = null; } else restart();
+  });
+  restart();
+})();
+</script>
 
 </body>
 </html>
