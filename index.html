@@ -451,7 +451,7 @@
     </div>
     <div class="hero-visual">
       <img class="pill" src="assets/pill-ask.png" width="224" height="81" alt="Dictify listening pill with the blue Ask aura">
-      <div class="card"><img src="assets/answer-web.png" width="1280" height="680" alt="An Ask Anything answer card with a numbered list"></div>
+      <div class="card"><img src="assets/answer-web.png" data-dark="assets/answer-web.png" data-light="assets/light-answer-web.png" width="1280" height="680" alt="An Ask Anything answer card with a numbered list"></div>
     </div>
   </div>
 </header>
@@ -498,7 +498,7 @@
         <div class="tag">Ask Anything · Fn + Space</div>
         <h3>Questions get answers, not tabs.</h3>
         <p>Web search, Wikipedia, weather, timers, calendar and reminders — composed into one card you can insert, copy, or save to Notes. Recommendations come back as tidy numbered lists.</p>
-        <div class="shot"><img src="assets/answer-web.png" width="1280" height="680" loading="lazy" alt="An Ask Anything answer card with a numbered list"></div>
+        <div class="shot"><img src="assets/answer-web.png" data-dark="assets/answer-web.png" data-light="assets/light-answer-web.png" width="1280" height="680" loading="lazy" alt="An Ask Anything answer card with a numbered list"></div>
       </div>
 
       <div class="cell dict reveal">
@@ -519,14 +519,14 @@
         <div class="tag">Notes · ⌃⌥N</div>
         <h3>The good stuff, kept</h3>
         <p>Save any answer with its sources into a searchable library. Export everything as Markdown.</p>
-        <div class="shot"><img src="assets/notes.jpg" width="1800" height="1188" loading="lazy" alt="The Notes library with a saved answer"></div>
+        <div class="shot"><img src="assets/notes.jpg" data-dark="assets/notes.jpg" data-light="assets/light-notes.jpg" width="1800" height="1188" loading="lazy" alt="The Notes library with a saved answer"></div>
       </div>
 
       <div class="cell styles reveal">
         <div class="tag">Souls &amp; Skills</div>
         <h3>Your voice, your rules</h3>
         <p>Writing styles — short, warm, formal — and custom skills like “make this formal” or “translate to Uyghur”.</p>
-        <div class="shot"><img src="assets/souls.jpg" width="1800" height="1188" loading="lazy" alt="Souls: writing style presets"></div>
+        <div class="shot"><img src="assets/souls.jpg" data-dark="assets/souls.jpg" data-light="assets/light-souls.jpg" width="1800" height="1188" loading="lazy" alt="Souls: writing style presets"></div>
       </div>
 
       <div class="cell priv reveal">
@@ -539,7 +539,7 @@
             <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span><b>No accounts, no telemetry</b> — cloud AI is optional and BYO-key.</span></div>
           </div>
         </div>
-        <div class="shot"><img src="assets/models.jpg" width="1800" height="1188" loading="lazy" alt="Model manager with on-device engines"></div>
+        <div class="shot"><img src="assets/models.jpg" data-dark="assets/models.jpg" data-light="assets/light-models.jpg" width="1800" height="1188" loading="lazy" alt="Model manager with on-device engines"></div>
       </div>
 
       <div class="cell engines reveal">
@@ -559,7 +559,7 @@
 
 <section>
   <div class="wrap showcase">
-    <div class="window reveal"><img src="assets/home.jpg" width="1800" height="1188" loading="lazy" alt="Dictify Home: stats, activity chart and shortcuts"></div>
+    <div class="window reveal"><img src="assets/home.jpg" data-dark="assets/home.jpg" data-light="assets/light-home.jpg" width="1800" height="1188" loading="lazy" alt="Dictify Home: stats, activity chart and shortcuts"></div>
     <div class="caption reveal"><h3>Your voice, measured</h3><span>Home — words dictated, time saved, daily activity</span></div>
   </div>
 </section>
@@ -601,7 +601,7 @@
       <h2>On-device first. Cloud optional.</h2>
       <p>Every core feature works offline. When you do add a cloud key — for stronger AI cleanup or web answers — it is your key, your provider, your choice.</p>
     </div>
-    <div class="window reveal"><img src="assets/skills.jpg" width="1800" height="1188" loading="lazy" alt="Skills: custom prompts matched from what you say"></div>
+    <div class="window reveal"><img src="assets/skills.jpg" data-dark="assets/skills.jpg" data-light="assets/light-skills.jpg" width="1800" height="1188" loading="lazy" alt="Skills: custom prompts matched from what you say"></div>
   </div>
 </section>
 
@@ -704,6 +704,11 @@
     root.setAttribute('data-theme', t);
     if (metaTheme) metaTheme.setAttribute('content', t === 'light' ? '#F6F5F2' : '#0A0A0C');
     if (toggle) toggle.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
+    // swap product screenshots to match the page appearance
+    document.querySelectorAll('img[data-light]').forEach(function (img) {
+      var want = img.getAttribute(t === 'light' ? 'data-light' : 'data-dark');
+      if (want && img.getAttribute('src') !== want) img.setAttribute('src', want);
+    });
   }
   applyTheme(storedTheme() || (media.matches ? 'light' : 'dark'));
   if (toggle) toggle.addEventListener('click', function () {
