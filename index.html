@@ -24,19 +24,19 @@
 <style>
   :root {
     /* dark theme (default) */
-    --bg: #0A0A0C;
-    --surface: #121316;
-    --surface-2: #18191D;
+    --bg: #0B0C10;
+    --surface: #14161C;
+    --surface-2: #1C1E26;
     --hairline: rgba(255,255,255,0.08);
     --hairline-strong: rgba(255,255,255,0.14);
-    --text: #F2F1EE;
-    --text-2: #A8A69F;
-    --text-3: #74726C;
-    --accent: #E8965F;
-    --accent-soft: #F3B78F;
+    --text: #F4F4F6;
+    --text-2: #9CA0AA;
+    --text-3: #6E727D;
+    --accent: #FF6A1A;
+    --accent-soft: #FF8847;
     --blue: #5AA0FF;
-    --aurora: #4FF0A5;
-    --btn-ink: #1A0D06;
+    --aurora: #22C55E;
+    --btn-ink: #FFFFFF;
     --nav-bg: rgba(10,10,12,.68);
     --grid-line: rgba(255,255,255,.035);
     --glow-a: rgba(232,150,95,.45);
@@ -58,18 +58,18 @@
   }
   html[data-theme="light"] {
     /* light theme — the app's own palette: warm paper, terracotta accent */
-    --bg: #F6F5F2;
+    --bg: #F6F6F4;
     --surface: #FFFFFF;
-    --surface-2: #FBF9F5;
-    --hairline: rgba(20,20,20,0.09);
-    --hairline-strong: rgba(20,20,20,0.16);
-    --text: #141414;
-    --text-2: #5F5C57;
-    --text-3: #8A867E;
-    --accent: #B4532A;
-    --accent-soft: #BC5A2E;
+    --surface-2: #ECECE8;
+    --hairline: rgba(0,0,0,0.075);
+    --hairline-strong: rgba(0,0,0,0.12);
+    --text: #141416;
+    --text-2: #636368;
+    --text-3: #93939A;
+    --accent: #E55309;
+    --accent-soft: #F07232;
     --blue: #2F6BFF;
-    --aurora: #2F7D5A;
+    --aurora: #15803D;
     --btn-ink: #FFFFFF;
     --nav-bg: rgba(246,245,242,.78);
     --grid-line: rgba(20,20,20,.045);
@@ -418,7 +418,7 @@
       <a href="#faq">FAQ</a>
       <a href="https://github.com/Nicemann1/dictify-releases">Releases</a>
     </div>
-    <span class="ver-chip">v1.0.0</span>
+    <span class="ver-chip">v1.1.0</span>
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" aria-pressed="false">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
@@ -433,7 +433,7 @@
   <div class="wrap">
     <div>
       <a class="release-pill" href="https://github.com/Nicemann1/dictify-releases/releases/latest">
-        <span class="dot"></span><b>1.0.0</b> is out — free for macOS 26+
+        <span class="dot"></span><b>1.1.0</b> is out — redesigned for macOS 26+
       </a>
       <h1>Speak,<br><span class="accent">don’t type.</span></h1>
       <p class="lede">Dictify turns your voice into clean, punctuated text in any app — then translates by voice, answers questions out loud, and keeps what matters in a private notes library. It runs on your Mac, not in a cloud.</p>
@@ -497,14 +497,14 @@
       <div class="cell ask reveal">
         <div class="tag">Ask Anything · Fn + Space</div>
         <h3>Questions get answers, not tabs.</h3>
-        <p>Web search, Wikipedia, weather, timers, calendar and reminders — composed into one card you can insert, copy, or save to Notes. Recommendations come back as tidy numbered lists.</p>
+        <p>Calendar, Reminders, Weather, Web, Wikipedia, and MCP workspaces (Notion, Granola, Linear, Todoist, TwinMind, Atlassian, Slack) — plus in-place text rewrites with 1-click Undo.</p>
         <div class="shot"><img src="assets/answer-web.png" data-dark="assets/answer-web.png" data-light="assets/light-answer-web.png" width="1280" height="680" loading="lazy" alt="An Ask Anything answer card with a numbered list"></div>
       </div>
 
       <div class="cell dict reveal">
         <div class="tag">Dictation · Fn</div>
         <h3>Cleans itself</h3>
-        <p>Fillers vanish, punctuation lands, and the text is typed into whatever app you were using.</p>
+        <p>Fillers vanish across 24 languages, on-device Noise Reduction cuts fan hum, and polished text lands right at your cursor.</p>
         <div class="shot pillbox"><img src="assets/pill-dictate.png" width="180" height="65" loading="lazy" alt="Dictation pill with live waveform"></div>
       </div>
 
@@ -518,15 +518,15 @@
       <div class="cell notes reveal">
         <div class="tag">Notes · ⌃⌥N</div>
         <h3>The good stuff, kept</h3>
-        <p>Save any answer with its sources into a searchable library. Export everything as Markdown.</p>
+        <p>Save any answer with its sources into a searchable library, or share your stats with a My Dictify poster.</p>
         <div class="shot"><img src="assets/notes.jpg" data-dark="assets/notes.jpg" data-light="assets/light-notes.jpg" width="1800" height="1188" loading="lazy" alt="The Notes library with a saved answer"></div>
       </div>
 
       <div class="cell styles reveal">
-        <div class="tag">Souls &amp; Skills</div>
+        <div class="tag">Styles &amp; Memory</div>
         <h3>Your voice, your rules</h3>
-        <p>Writing styles — short, warm, formal — and custom skills like “make this formal” or “translate to Uyghur”.</p>
-        <div class="shot"><img src="assets/souls.jpg" data-dark="assets/souls.jpg" data-light="assets/light-souls.jpg" width="1800" height="1188" loading="lazy" alt="Souls: writing style presets"></div>
+        <p>6 Writing Styles (Natural, Concise, Friendly, Authentic, Witty, Professional), Personal Memory facts, and custom skills.</p>
+        <div class="shot"><img src="assets/souls.jpg" data-dark="assets/souls.jpg" data-light="assets/light-souls.jpg" width="1800" height="1188" loading="lazy" alt="Writing Styles and Personal Memory"></div>
       </div>
 
       <div class="cell priv reveal">
@@ -534,9 +534,9 @@
           <div class="tag">02 · Privacy</div>
           <h3>Your voice never leaves your Mac.</h3>
           <div class="privlist">
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span><b>Local speech engines</b> — recognition and cleanup run on your hardware.</span></div>
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span><b>Models download on request</b> — nothing is fetched until you pick it.</span></div>
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span><b>No accounts, no telemetry</b> — cloud AI is optional and BYO-key.</span></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span><b>Local speech engines</b> — CoreML recognition, Noise Reduction, and cleanup run on your hardware.</span></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span><b>Models download on request</b> — automatic mirror failover, nothing fetched until you pick it.</span></div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span><b>No accounts, no telemetry</b> — optional BYOK Cloud Speech (Uyghur always stays 100% local).</span></div>
           </div>
         </div>
         <div class="shot"><img src="assets/models.jpg" data-dark="assets/models.jpg" data-light="assets/light-models.jpg" width="1800" height="1188" loading="lazy" alt="Model manager with on-device engines"></div>
@@ -544,12 +544,12 @@
 
       <div class="cell engines reveal">
         <div class="tag">Engines</div>
-        <h3>Built for three alphabets</h3>
+        <h3>Next-gen on-device CoreML</h3>
         <ul>
-          <li><b>Whisper Turbo</b><span>99 languages</span></li>
-          <li><b>Parakeet v3</b><span>fast, EN/EU</span></li>
-          <li><b>Nemotron</b><span>streaming</span></li>
-          <li><b>OmniASR Uyghur</b><span>ئۇيغۇرچە</span></li>
+          <li><b>Rumble 2 &amp; Cohere 2</b><span>fast multilingual</span></li>
+          <li><b>Ufakzeka Kulak</b><span>Türkçe CoreML</span></li>
+          <li><b>GigaAM v2 &amp; Whisper</b><span>99 languages</span></li>
+          <li><b>OmniASR Uyghur</b><span>ئۇيغۇرچە · local</span></li>
         </ul>
         <p style="margin-top:10px">Switch engines anytime with ⌃⌥E.</p>
       </div>
@@ -644,15 +644,15 @@
   <div class="wrap">
     <div class="download-card reveal">
       <!-- Single source of truth for the download block: bump version, URL and SHA together. -->
-      <h2>Dictify 1.0.0</h2>
+      <h2>Dictify 1.1.0</h2>
       <p class="sub">Free download · macOS 26 or later · Apple Silicon &amp; Intel</p>
       <a class="btn" href="https://github.com/Nicemann1/dictify-releases/releases/latest">Download the DMG
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
       </a>
       <div class="meta">
-        <span>Signed with Developer ID</span><span>Notarized &amp; stapled by Apple</span><span>~21 MB</span>
+        <span>Signed with Developer ID</span><span>Notarized &amp; stapled by Apple</span><span id="dmg-size">~22 MB</span>
       </div>
-      <p class="sha">SHA-256 8a0f69ec331add42c9c6b0cdd29f05b5ed92e0ae37395ea10b9460429cda4508</p>
+      <p class="sha" id="dmg-sha">SHA-256 eab4f1043b5565e97bbc9a24a96f2821361c6eacb2282614892e52f400c7a29f</p>
       <div class="install">
         <div><b>1 · Download &amp; open</b>Open the DMG and drag Dictify into Applications.</div>
         <div><b>2 · Grant access</b>Allow Microphone, Accessibility and Input Monitoring — all three are required.</div>
