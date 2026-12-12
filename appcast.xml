@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Dictify Sparkle appcast. Hosted at https://nicemann1.github.io/dictify-releases/appcast.xml
-     Items are appended by scripts/release.sh in the private source repo.
-     v1.0.0 is intentionally NOT listed: it predates Sparkle, so its DMG has no
-     EdDSA signature, and Sparkle-enabled builds would reject it. The first
-     listed item will be the first Sparkle-enabled release. -->
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>Dictify</title>
     <link>https://nicemann1.github.io/dictify-releases/appcast.xml</link>
     <description>Dictify updates</description>
     <language>en</language>
+    <item>
+      <title>Version 1.1.0</title>
+      <pubDate>Sun, 13 Dec 2026 01:16:20 +0800</pubDate>
+      <enclosure url="https://github.com/Nicemann1/dictify-releases/releases/download/v1.1.0/Dictify-1.1.0.dmg" sparkle:version="4" sparkle:shortVersionString="1.1.0" sparkle:minimumSystemVersion="26.0" sparkle:edSignature="zKWqzk7hLqyMaEkgScFO4Rvjq8FnQ8U3YcrGbTIX6mQQ5roLJvnp5dkcbWs2I8gErmrtRSNFgdIvjIS3f1GrBw==" length="23181529" type="application/octet-stream"/>
+    </item>
   </channel>
 </rss>
