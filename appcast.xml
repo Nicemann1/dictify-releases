@@ -6,6 +6,11 @@
     <description>Dictify updates</description>
     <language>en</language>
     <item>
+      <title>Version 1.2.2</title>
+      <pubDate>Sun, 13 Dec 2026 14:04:22 +0800</pubDate>
+      <enclosure url="https://github.com/Nicemann1/dictify-releases/releases/download/v1.2.2/Dictify-1.2.2.dmg" sparkle:version="7" sparkle:shortVersionString="1.2.2" sparkle:minimumSystemVersion="26.0" sparkle:edSignature="bmyR/l2261xxNzzP3w4eR9n59vNLVcNHsqWVYqEUpa+IFVkDJ9Z0lVvr6ckI8o/ZLWVrhseZ6Ta3ZtIszrtrDg==" length="23760328" type="application/octet-stream"/>
+    </item>
+    <item>
       <title>Version 1.2.1</title>
       <pubDate>Sun, 13 Dec 2026 13:32:46 +0800</pubDate>
       <enclosure url="https://github.com/Nicemann1/dictify-releases/releases/download/v1.2.1/Dictify-1.2.1.dmg" sparkle:version="6" sparkle:shortVersionString="1.2.1" sparkle:minimumSystemVersion="26.0" sparkle:edSignature="V1o659a1N5hCzOwSN3o23L/nMAqs1qXi5vGi5TfRu93YT0GkUz+gCXD3FVxKJ7T2CWYzibz781f+Edq2oTuQAw==" length="23848905" type="application/octet-stream"/>
