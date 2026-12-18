@@ -2,9 +2,14 @@
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>Dictify</title>
-    <link>https://nicemann1.github.io/dictify-releases/appcast.xml</link>
+    <link>https://dictify.pages.dev/appcast.xml</link>
     <description>Dictify updates</description>
     <language>en</language>
+    <item>
+      <title>Version 1.4.1</title>
+      <pubDate>Fri, 18 Dec 2026 11:17:48 +0800</pubDate>
+      <enclosure url="https://github.com/Nicemann1/dictify-releases/releases/download/v1.4.1/Dictify-1.4.1.dmg" sparkle:version="11" sparkle:shortVersionString="1.4.1" sparkle:minimumSystemVersion="26.0" sparkle:edSignature="WiHfCFVyjP7MFSu8WMe7CJthYJyP8QqW6od2//kWHjzt/yoKqBsS2GYsHQT0ApdXnZpP0TVbi7rAX1Q5AZ+GAQ==" length="23736870" type="application/octet-stream"/>
+    </item>
     <item>
       <title>Version 1.4.0</title>
       <pubDate>Fri, 18 Dec 2026 10:34:36 +0800</pubDate>
